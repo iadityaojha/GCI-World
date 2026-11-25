@@ -1,0 +1,15 @@
+# Development-set EDA
+
+Analysis used 80,000 development rows and no final holdout records. Rates describe the supplied sample. Pointwise 95% Wilson intervals are descriptive and unadjusted for multiple comparisons. The sample churn prevalence of 49.56% and tutorial warning are consistent with possible enrichment. Sampling design and operating prevalence are unknown.
+
+| Finding | Development evidence | Interpretation |
+|---|---|---|
+| Equipment age and tenure interact | For tenure 25+ months, 55.84% churn at equipment age over 365 days (n=12,704, CI 54.98–56.70%) versus 33.22% with age ≤180 days (n=3,709, CI 31.72–34.75%). Gap 22.62 pp. The corresponding gap is 11.54 pp for tenure ≤12 months. | Prioritize investigation of long-tenure, older-device customers. Upgrade effectiveness requires randomized evidence. |
+| Usage level and direction separate risks | Low versus high monthly-usage quartile rates were 54.39% (n=19,948) versus 45.69% (n=19,924), an 8.70 pp gap. Below versus at/above six-month mean was 52.44% (n=37,638) versus 47.28% (n=39,839). Reported negative versus nonnegative usage change differed by 4.17 pp. | Test usage ratios in ablation and verify time-window interpretation. |
+| Reported revenue change shows little separation | Negative versus nonnegative reported change differed by 0.29 pp (49.45%, n=44,978 versus 49.16%, n=34,304). | A high-revenue customer can still merit attention even when revenue-change direction adds little discrimination. |
+| Revenue recognition matters | The top decile of 79,692 positive-revenue observations represented 26.94% of their aggregate mean monthly revenue. There were 15 nonpositive and 293 missing values. | Separate eligible exposure from unknown or nonpositive billing. Currency remains unknown. |
+| Billing missingness is associated with churn | 68.94% (n=293, CI 63.43–73.97%) versus 49.49% (n=79,707, CI 49.14–49.84%), a 19.45 pp difference. | Preserve a fold-local missingness indicator. Verify whether billing coverage or data collection accounts for the association. |
+| Service disruption differs by call volume | Above-median versus lower dropped-call rates were associated with 1.41–5.95 pp higher churn across attempt-volume quartiles. Blocked-call contrasts ranged from −0.23 to +2.51 pp. | Dropped calls warrant service follow-up; the blocked-call signal is weaker and varying. |
+| Care and recurring charges challenge simple narratives | Zero care contacts showed 51.73% churn (n=44,545) versus 44.88% for >3 (n=12,866). Lower recurring-charge groups had higher churn in each tenure band. | Engagement, product mix and service opportunities could confound these results. |
+
+Ten PNG/SVG chart pairs and the aggregate JSON include sample sizes and uncertainty. Three combined failure ratios exceeded one and 6,596 observations had zero attempts. Treat these as undefined in engineered rates. Raw plotted ratios were exploratory and show the observed values. Development comparisons can support a later constrained contact policy, subject to external validity and intervention verification.

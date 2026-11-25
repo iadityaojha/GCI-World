@@ -1,0 +1,35 @@
+project:
+  title: AI-Powered Customer Churn Intelligence and Revenue Protection System
+  client: Company A
+  industry: Telecommunications
+  ambition: Rank 1
+  competitive_target: Top 1%
+
+datasets:
+  client: "05. Final Assignment (due Nov 28)/Final Assignment/telecom/Client.csv"
+  record: "05. Final Assignment (due Nov 28)/Final Assignment/telecom/Record.csv"
+
+# Verified against the dataset overview, tutorial and source schemas.
+schema:
+  target: churn
+  customer_id: Customer_ID
+  churn_window_days: [31, 60]
+
+random_seed: 42
+
+validation:
+  final_holdout_fraction: 0.20
+  development_folds: 3
+
+outputs:
+  figures: outputs/figures
+  tables: outputs/tables
+  models: outputs/models
+  metrics: outputs/metrics
+  submission: submission
+
+compute:
+  device: cpu
+  model_threads: 2
+  parallel_trials: 1
+  parallel_validation_jobs: 1
