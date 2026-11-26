@@ -50,9 +50,13 @@ def verify_saved_evidence(data_dir):
     path_hashes({f"outputs/tables/{name}": digest for name, digest in provenance["saved_table_sha256"].items()})
     local = shared.source_map(shared.LOCAL_NOTEBOOK)
     if shared.COLAB_NOTEBOOK.exists():
-        shared.ensure(shared.digest(shared.COLAB_NOTEBOOK) == provenance["source_notebook_sha256"],
+        historical_colab = shared.COLAB_NOTEBOOK
+        if shared.digest(historical_colab) != provenance["source_notebook_sha256"]:
+            historical_colab = shared.RUN / "provenance/Final_Analysis_Colab.ipynb"
+        shared.ensure(historical_colab.is_file() and
+                      shared.digest(historical_colab) == provenance["source_notebook_sha256"],
                       "Colab provenance digest mismatch.")
-        latest = shared.source_map(shared.COLAB_NOTEBOOK)
+        latest = shared.source_map(historical_colab)
         shared.ensure(all(local.get(k) == value for k, value in latest.items() if k.startswith("review-")),
                       "The restored Prompt 09D cells differ from their verified source.")
         backup = shared.RUN / "provenance/Final_Analysis.ipynb"
@@ -70,7 +74,12 @@ def verify_saved_evidence(data_dir):
     shared.ensure(shared.digest(phase3) == final_protocol_hash, "10B.3 predeclared protocol mismatch.")
     archived = ("notebooks/Final_Analysis_Colab.ipynb",
                 "05. Final Assignment (due Nov 28)/Final Assignment/ENG_Company _A_ Dataset Overview.docx")
-    path_hashes(shared.read_json(phase3)["input_hashes"], archived if not shared.COLAB_NOTEBOOK.exists() else ())
+    input_hashes = shared.read_json(phase3)["input_hashes"].copy()
+    if shared.COLAB_NOTEBOOK.exists():
+        historical_digest = input_hashes.pop("notebooks/Final_Analysis_Colab.ipynb")
+        shared.ensure(shared.digest(historical_colab) == historical_digest,
+                      "Historical 10B.3 Colab source mismatch.")
+    path_hashes(input_hashes, archived if not shared.COLAB_NOTEBOOK.exists() else ())
     stages = []
     for phase, names in (("10b1", ("source_cohorts","learning_curve","native_missing","stronger_regularization")),
                          ("10b3", ("ensemble","behavior"))):

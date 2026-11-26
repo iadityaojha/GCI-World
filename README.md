@@ -47,6 +47,10 @@ Extract the analytical ZIP and run from its root with the locked environment. Us
 
 The verification command checks fingerprints, regenerates the split and runs the approved integrity cells in a fresh local Jupyter kernel. It verifies prior development checkpoints and compares the frozen holdout, explanation and economic ledgers to the saved aggregates. Its 1 GiB memory guard and two CPU threads also apply to the packaged run. The command bypasses the historical model searches. The notebook archive copy has cleared outputs and includes the verified aggregate evidence, the frozen fitted artifact, its policy and evaluation receipt. The ZIP contains no original CSVs, private row-level predictions or split memberships. The historical development runner source is included for auditability. Its private working artifacts stay in the original local workspace.
 
+### Use Google Colab
+
+Open [Final_Analysis_Colab.ipynb](notebooks/Final_Analysis_Colab.ipynb) on a CPU runtime and put the original `submission/Company_A_reproducible_analysis.zip` in the configured input folder. **Run all** displays the saved aggregate results without installing packages or reading the customer CSVs. To repeat integrity checks, authorize cloud use of the original CSVs, place them beside the ZIP and enable `RUN_FROZEN_REPLAY`. Replay runs in an isolated Python process and keeps packages and outputs in runtime storage. Use the notebook's input and export instructions. Hosted Colab execution is unverified.
+
 ## Current status
 
 Predictive optimization is closed. Use the frozen sigmoid-calibrated LightGBM, the final notebook and the presentation handoff for the approved analytical results. Package economics are hypothetical and the two proposed pilots require authorization and operational inputs. The course PDF, matched portal citations and AI-history disclosure, verified account-name filenames and portal submission remain separate tasks.

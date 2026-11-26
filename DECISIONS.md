@@ -41,3 +41,7 @@ Preserve the frozen LightGBM as the validated benchmark. The controlled comparis
 ## Final analytical decision
 
 Retain the frozen sigmoid-calibrated LightGBM and independently verified historical results. Keep package offers hypothetical until Finance validates terms and separate targeting and offer trials establish incremental contribution. Model discount leakage and existing billing explicitly. Preserve the holdout evidence and use the sealed-model integrity replay for the submission package.
+
+## Colab compatibility
+
+Use the existing sealed analytical ZIP for the final Colab notebook. Default to its verified aggregates and run the optional frozen replay in a separate Python process with isolated binary wheels. Validate the replay against the original CSV and sealed table fingerprints. Keep the historical Colab notebook's verified source in the existing provenance backup so the earlier execution lineage remains auditable.

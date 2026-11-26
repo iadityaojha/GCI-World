@@ -75,3 +75,8 @@ See the [autonomous session report](reports/AUTONOMOUS_SESSION_REPORT.md) and [m
 - Replayed the approved cells in a clean local Jupyter kernel, matching 15 historical tables without rerunning predictive searches. Added matched package economics, cost-leakage diagnostics, and separate randomized targeting and offer designs.
 - Central modeled net contribution vs BAU remains hypothetical. Competitive price credit (AI -23,760.13 MU, revenue-only -24,227.83 MU, AI break-even 40.83%). Three-month package (AI -18,799.57 MU, revenue-only -24,717.61 MU, AI break-even 34.20%). Six-month package (AI -37,465.40 MU, revenue-only -58,491.80 MU, AI break-even 42.79%).
 - The analytical ZIP uses a provisional name. Slide PDF review, account-name filenames, matched portal citations and AI history, student review and delivery remain pending.
+
+## Final Colab compatibility update
+
+- Updated `notebooks/Final_Analysis_Colab.ipynb` to display the final sealed aggregate evidence and optionally replay the frozen analysis in an isolated Python subprocess. The report-only mode needs the analytical ZIP and no customer CSVs or package installs.
+- Both modes passed locally, including the aggregate-only export and numerical checks for 19 replayed tables. The repository provenance preflight and all 10 tests passed. The primary notebook, analytical ZIP and protected artifacts retained their fingerprints. Hosted Google Colab execution remains unverified.
